@@ -12,15 +12,15 @@ MODDIR=${0%/*}
 
 # Log funcs
 mLogI() {
-  echo "[I] ${1}"
+  echo "# [I] ${1}"
   log -p i -t 'App Blacklister by mrdoge0' "${1}"
 }
 mLogW() {
-  echo "[W] ${1}"
+  echo "# [W] ${1}" >&2
   log -p w -t 'App Blacklister by mrdoge0' "${1}"
 }
 mLogE() {
-  echo "[E] ${1}"
+  echo "# [E] ${1}" >&2
   log -p e -t 'App Blacklister by mrdoge0' "${1}"
 }
 
@@ -44,6 +44,16 @@ done
 sleep 10
 mLogI 'Assuming BFU is no more.'
 
+# Define the get rule function
+mReadRules() {
+  if [ -f '/data/adb/app_blacklist.txt' ]; then
+    echo "$(cat '/data/adb/app_blacklist.txt' | grep -v '^#' | cut -d'#' -f1 | sed 's/[[:blank:]]//g' | sed '/^[[:space:]]*$/d')"
+  else
+    mLogE 'File not available: /data/adb/app_blacklist.txt'
+    echo "$(cat "${MODDIR}/app_blacklist.txt.default" | grep -v '^#' | cut -d'#' -f1 | sed 's/[[:blank:]]//g' | sed '/^[[:space:]]*$/d')"
+  fi
+}
+
 # Last package list
 LASTPKGLIST='ofc this is dummy :3'
 
@@ -58,7 +68,7 @@ while true; do
     EXCD='0'
     
     # Basic listing and santitisation of comments and junk w/ spaces
-    for TPKG in "$(cat '/data/adb/app_blacklist.txt' | grep -v '^#' | cut -d'#' -f1 | sed 's/[[:blank:]]//g' | sed '/^[[:space:]]*$/d')"; do
+    for TPKG in "$(mReadRules)"; do
       # If the target package is installed or not
       if [ ! -z "$(echo "${CURRPKGLIST}" | grep "^package:${TPKG}$")" ]; then
         # ALLAH AKBAR!!!
