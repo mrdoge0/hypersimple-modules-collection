@@ -60,7 +60,8 @@ LASTPKGLIST='ofc this is dummy :3'
 # your periodic function
 while true; do
   # get current pkg list
-  CURRPKGLIST="$(pm list packages --user $(am get-current-user))"
+  CURRUSER="$(am get-current-user)"
+  CURRPKGLIST="$(pm list packages --user ${CURRUSER})"
 
   # compare 'em
   if [ "${CURRPKGLIST}" != "${LASTPKGLIST}" ]; then
@@ -68,11 +69,11 @@ while true; do
     EXCD='0'
     
     # Basic listing and santitisation of comments and junk w/ spaces
-    for TPKG in "$(mReadRules)"; do
+    for TPKG in $(mReadRules); do
       # If the target package is installed or not
-      if [ ! -z "$(echo "${CURRPKGLIST}" | grep "^package:${TPKG}$")" ]; then
+      if [ ! -z "$(echo "${CURRPKGLIST}" | grep -Fxq "package:${TPKG}")" ]; then
         # ALLAH AKBAR!!!
-        pm uninstall --user $(am get-current-user) "${TPKG}"
+        pm uninstall --user ${CURRUSER} "${TPKG}"
         CURREX="${?}"
 
         # Compare exit codes
@@ -84,22 +85,19 @@ while true; do
              esac;;
         esac
       fi
-
-      # Update the LASTPKGLIST
-      case "${EXCD}" in
-        0)  # Actually update the lastpkglist
-            LASTPKGLIST="$(pm list packages --user $(am get-current-user))"
-            ;;
-        *)  # Report the fail
-            FAILSTR="failed with exit code(s): ${EXCD}"
-            mLogE "${FAILSTR}"
-            LASTPKGLIST="${FAILSTR}"
-            ;;
-      esac
-    else
-      # Update the LASTPKGLIST
-      LASTPKGLIST="${CURRPKGLIST}"
     done
+
+    # Update the LASTPKGLIST
+    case "${EXCD}" in
+      0)  # Actually update the lastpkglist
+          LASTPKGLIST="$(pm list packages --user ${CURRUSER})"
+          ;;
+      *)  # Report the fail
+          FAILSTR="failed with exit code(s): ${EXCD}"
+          mLogE "${FAILSTR}"
+          LASTPKGLIST="${FAILSTR}"
+          ;;
+    esac
   fi
 
   # wait 30 secs
