@@ -14,8 +14,9 @@
 # Default rule: Android Developer Verifier
 com.google.android.verifier
 
-# Default rule: ironSource's ad service packages AppCloud (which is usually seen in some Samsung and Motorola devices) and AppServices (which is usually seen in some Nothing devices)
-#   (also a showcase for the wildcard pattern function)
-com.aura.oobe.*
+# Default rule: Unity's ad service packages AppCloud (which is usually seen in some Samsung and Motorola devices) and AppServices (which is usually seen in some Nothing devices)
+com.aura.oobe.att
+com.aura.oobe.solutions
+com.ironsource.appcloud.oobe.hutchison
 
 # Do YOUR magic of wiping FSA bloatware.
