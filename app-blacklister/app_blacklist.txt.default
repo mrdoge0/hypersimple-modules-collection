@@ -6,8 +6,8 @@
 # Usage:
 # Write down the package IDs of apps that you want to blacklist, without any additions.
 #   Eg. "com.example.example_app"
-# Adding spaces and/or unnecessary characters will most likely result w/ the rule not working. You can do comments though.
-#   Eg. "com.example.example_app " will not work, neither will "com.example.example_app;", "# com.example.example_app" is just a comment.
+# Adding unnecessary characters will most likely result w/ the rule not working. You can do comments and whitespaces after the package name though.
+#   Eg. "com.example.example_app;" will not work, neither will " - com.example.example_app"; "com.example.example_app  # Example app" will work and "# com.example.example_app" is just a comment.
 # You can add wildcards to either the left, the right or to any place if you want to blacklist a whole pattern rather than just one package.
 #   Eg. "com.google.*" to do a FULLY HARDCORE de-Google (btw NEVER do that on any ROM that uses the Google Mainline components)
 
@@ -15,8 +15,29 @@
 com.google.android.verifier
 
 # Default rule: Unity's ad service packages AppCloud (which is usually seen in some Samsung and Motorola devices) and AppServices (which is usually seen in some Nothing devices)
-com.aura.oobe.att
-com.aura.oobe.solutions
-com.ironsource.appcloud.oobe.hutchison
+com.aura.oobe.att                        # AppCloud    (package ID seen in Samsung)
+com.aura.oobe.solutions                  # AppServices (package ID seen in Nothing)
+com.ironsource.appcloud.oobe.hutchison   # AppCloud    (package ID seen in Moto and Xiaomi)
+
+# My own opinionated debloat list. Commented out by default, uncomment to enable some (or all) entries
+#com.android.chrome                      # Google Chrome
+#com.android.hotwordenrollment.okgoogle  # Qualcomm "OK Google" detection service (wrapper for the legacy package ID)
+#com.android.hotwordenrollment.xgoogle   # Qualcomm "OK Google" detection service
+#com.google.android.apps.bard            # Google Gemini
+#com.google.android.apps.docs            # Google Drive
+#com.google.android.apps.nbu.files       # Google Files
+#com.google.android.apps.photos          # Google Photos
+#com.google.android.apps.restore         # Google Android Switch
+#com.google.android.apps.tachyon         # Google Meet
+#com.google.android.apps.youtube.music   # YouTube Music
+#com.google.android.as                   # Android System Intelligence
+#com.google.android.calendar             # Google Calendar
+#com.google.android.gm                   # Google Gmail
+#com.google.android.gms.location.history # GMS Location History (legacy package, no function nowadays)
+#com.google.android.googlequicksearchbox # Google App
+#com.google.android.keep                 # Google Keep Notes
+#com.google.android.odad                 # Google Play Protect Service
+#com.google.android.videos               # Google TV
+#com.google.android.youtube              # YouTube
 
 # Do YOUR magic of wiping FSA bloatware.
