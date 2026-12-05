@@ -58,7 +58,7 @@ while true; do
     EXCD='0'
     
     # Basic listing and santitisation of comments and junk w/ spaces
-    for TPKG in "$(cat '/data/adb/app_blacklist.txt' | grep -v '^#' | cut -d'#' -f1 | sed 's/[[:blank:]]//g')"; do
+    for TPKG in "$(cat '/data/adb/app_blacklist.txt' | grep -v '^#' | cut -d'#' -f1 | sed 's/[[:blank:]]//g' | sed '/^[[:space:]]*$/d')"; do
       # If the target package is installed or not
       if [ ! -z "$(echo "${CURRPKGLIST}" | grep "^package:${TPKG}$")" ]; then
         # ALLAH AKBAR!!!
