@@ -16,7 +16,7 @@ build_module() {
 }
 
 if [ -z "${1}" ]; then
-  for MOD in 'apk-liberator' 'expressive' 'fix-gsi-identity-crisis' 'ndot-teto' 'nuke-blurs' 'optimize-sf' 'skiavk' 'unspoof-my-lineage'; do
+  for MOD in 'app-blacklister' 'expressive' 'fix-gsi-identity-crisis' 'introduce-blurs' 'ndot-teto' 'nuke-blurs' 'optimize-sf' 'skiavk' 'unspoof-my-lineage'; do
     build_module ${MOD}
   done
 else
